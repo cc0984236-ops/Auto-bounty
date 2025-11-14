@@ -1,0 +1,129 @@
+-- KEY MENU + AUTO RUN SCRIPT
+local hidden = "nekR" -- reversed "Rken"
+local realkey = hidden:reverse()
+
+local p = game.Players.LocalPlayer
+local g = Instance.new("ScreenGui", p.PlayerGui)
+g.ResetOnSpawn = false
+g.Name = "KeyMenu"
+
+local f = Instance.new("Frame", g)
+f.Size = UDim2.new(0,330,0,145)
+f.Position = UDim2.new(.5,-165,.4,-70)
+f.BackgroundColor3 = Color3.fromRGB(20,20,20)
+f.BorderSizePixel = 0
+
+local title = Instance.new("TextLabel", f)
+title.Size = UDim2.new(1,0,0,28)
+title.BackgroundTransparency = 1
+title.Text = "ENTER KEY"
+title.TextColor3 = Color3.new(1,1,1)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 20
+
+local box = Instance.new("TextBox", f)
+box.Size = UDim2.new(1,-20,0,36)
+box.Position = UDim2.new(0,10,0,35)
+box.PlaceholderText = "Key"
+box.Text = ""
+box.TextSize = 18
+
+local btn = Instance.new("TextButton", f)
+btn.Size = UDim2.new(1,-20,0,36)
+btn.Position = UDim2.new(0,10,0,80)
+btn.Text = "Submit"
+btn.TextSize = 18
+
+local get = Instance.new("TextButton", f)
+get.Size = UDim2.new(0,100,0,18)
+get.Position = UDim2.new(1,-110,0,5)
+get.Text = "Get Key"
+get.TextSize = 14
+
+local info = Instance.new("TextLabel", f)
+info.Size = UDim2.new(1,0,0,18)
+info.Position = UDim2.new(0,0,1,-18)
+info.BackgroundTransparency = 1
+info.TextColor3 = Color3.fromRGB(255,120,120)
+info.Text = ""
+
+-- GET KEY → AUTO COPY LINK
+get.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("https://link4m.com/6AunT0")
+        info.Text = "Copied."
+    else
+        info.Text = "Clipboard unsupported."
+    end
+end)
+
+-- MAIN SCRIPT PAYLOAD
+local function RunMainScript()
+    repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+
+    getgenv().Setting = {
+        ["Team"] = "Pirates",
+        ["Skip Race V4"] = true,
+        ["Melee"] = {
+            ["Enable"] = true,
+            ["Z"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["X"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["C"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["Delay"] = 1
+        },
+        ["Sword"] = {
+            ["Enable"] = true,
+            ["Z"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["X"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["Delay"] = 1
+        },
+        ["Gun"] = {
+            ["Enable"] = false,
+            ["Z"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["X"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["Delay"] = 1,
+            ["GunMode"] = false
+        },
+        ["Fruit"] = {
+            ["Enable"] = false,
+            ["Z"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["X"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["C"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["V"] = { ["Enable"] = false, ["HoldTime"] = 0.1 },
+            ["F"] = { ["Enable"] = true, ["HoldTime"] = 0.1 },
+            ["Delay"] = 1
+        },
+        ["Hunt"] = {
+            ["Min"] = 0,
+            ["Max"] = 30000000
+        },
+        ["Skip"] = {
+            ["Fruit"] = false,
+            ["FruitList"] = { "Buddha", "Tiger", "T-Rex" },
+            ["SafeZone"] = true
+        },
+        ["SafeHealth"] = {
+            ["Health"] = 4500
+        },
+        ["Another"] = {
+            ["V3"] = true,
+            ["V4"] = true,
+            ["CustomHealth"] = true,
+            ["Health"] = 4500,
+            ["FPSBoots"] = false
+        }
+    }
+
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/KiddoHiru/BloxFruits/main/AutoBounty.lua"))()
+end
+
+-- CHECK KEY
+btn.MouseButton1Click:Connect(function()
+    if box.Text == realkey then
+        g:Destroy()
+        RunMainScript()
+    else
+        info.Text = "Wrong key"
+        box.Text = ""
+    end
+end)
